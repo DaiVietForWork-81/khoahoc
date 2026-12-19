@@ -1,8 +1,8 @@
 # 🎓 Orbit | Vietnam — Phân Hệ Khóa Học (`khoahoc`)
 
 > **Kho mã nguồn độc lập cho Phân hệ Khóa Học Chuyên Đề Orbit (Toán · Ngữ Văn · Tiếng Anh · Vật Lí · Hóa Học · Sinh Học · Tin Học · Lịch Sử & Địa Lí).**
->
-> 🔗 **Cơ chế đồng bộ 1 chiều (One-way Sync)**:
+
+> 🔗 **Cơ chế đồng bộ 1 chiều (One-way Sync):**
 > - Repo này (`https://github.com/DaiVietForWork-81/khoahoc`) chỉ chứa riêng phần **Khóa học** (giao diện `src/courses/` + dữ liệu bài giảng `data/courses.json`).
 > - Giao diện chính của **Orbit | Vietnam (`Hyperhub`)** sẽ **tự động đọc và đồng bộ thời gian thực** từ nhánh `main` của repo này (`data/courses.json`) cũng như qua lệnh `npm run sync:khoahoc`.
 > - Phần còn lại của dự án Orbit (Discord Bot, DocInspector, Database, Admin...) **hoàn toàn tách biệt**, không đẩy sang repo này để bạn thoải mái phát triển phần Khóa học một cách độc lập, gọn nhẹ và an toàn.
@@ -56,9 +56,11 @@ npm run build
 ## 🛠️ 3. Hướng dẫn cách làm & phát triển tiếp từ phần thô
 
 ### Cách A: Thêm / Sửa Môn học, Khóa học, Chương & Bài giảng (Chỉ cần sửa `data/courses.json`)
+
 Khi bạn chỉnh sửa file [`data/courses.json`](./data/courses.json) và `git push origin main`, trang web chính của Orbit sẽ **tự động tải bản mới nhất ngay lập tức** mà không cần build lại Web chính!
 
 #### Cấu trúc 1 khóa học trong `data/courses.json`:
+
 ```json
 {
   "id": "course-toan-12-2025",
@@ -94,7 +96,8 @@ Khi bạn chỉnh sửa file [`data/courses.json`](./data/courses.json) và `git
   ]
 }
 ```
-- **Mã môn học (`subjectId`) hỗ trợ sẵn**:
+
+- **Mã môn học (`subjectId`) hỗ trợ sẵn:**
   - `TOAN` (Toán học)
   - `VAN` (Ngữ văn)
   - `ANH` (Tiếng Anh)
@@ -104,6 +107,7 @@ Khi bạn chỉnh sửa file [`data/courses.json`](./data/courses.json) và `git
   - `TIN` (Tin học & Thuật toán)
   - `SU_DIA` (Lịch sử & Địa lí)
   *(Có thể thêm môn mới vào mảng `"subjects"` trong `data/courses.json` và cập nhật union `CourseSubjectId` trong `src/courses/types.ts`).*
+
 - **Khối lớp (`grade`)**: `"12"`, `"11"`, `"10"`, `"THCS"`, `"CHUYEN"`.
 - **Trạng thái (`status`)**:
   - `"ready"` → Hiển thị nhãn xanh **Sẵn sàng học**
@@ -111,10 +115,10 @@ Khi bạn chỉnh sửa file [`data/courses.json`](./data/courses.json) và `git
   - `"coming_soon"` → Hiển thị nhãn vàng **Sắp ra mắt**
 - **Loại bài học (`type`)**: `"video"` (Video bài giảng YouTube/Vimeo/HLS), `"document"` (Tài liệu PDF/Markdown), `"quiz"` (Bài tập trắc nghiệm luyện tập).
 
----
-
 ### Cách B: Phát triển thêm tính năng Giao diện trong `src/courses/CoursesHub.tsx`
+
 Nếu bạn muốn nâng cấp giao diện (ví dụ: thêm Modal xem Video bài giảng trực tiếp, ghi nhớ tiến độ bài đã học vào `localStorage`, làm bài Quiz trắc nghiệm sau mỗi bài giảng):
+
 1. Chỉnh sửa trực tiếp trong thư mục **`src/courses/`** (`types.ts`, `coursesCatalog.ts`, `CoursesHub.tsx`).
 2. Giữ nguyên prop `onOpenExamVaultForSubject?: (subjectCode: string) => void` của `CoursesHub` để khi ghép vào Web chính, nút **"Luyện đề Toán/Văn/Anh..."** vẫn nhảy thẳng sang Kho đề thi tương ứng.
 3. Sau khi hoàn tất và chạy thử bằng `npm run dev` + `npm run build`, hãy commit và push lên `main`:
@@ -127,23 +131,29 @@ Nếu bạn muốn nâng cấp giao diện (ví dụ: thêm Modal xem Video bài
 
 ---
 
-## 🧠 4. Bộ AI Agent Skills cần thiết & Quy chuẩn Thiết kế (Khi dùng AI hỗ trợ code)
+## 🧠 4. Bộ AI Agent Skills cần thiết & Quy chuẩn Thiết kế
 
-Nếu bạn sử dụng AI Coding Agent (Antigravity, Cursor, Claude Code...) để thiết kế hoặc mở rộng phân hệ Khóa học, hãy kích hoạt các **Skills** sau để đồng bộ 100% chất lượng thẩm mỹ với toàn hệ thống **Orbit | Vietnam**:
+Nếu bạn sử dụng AI Coding Agent để thiết kế hoặc mở rộng phân hệ Khóa học, hãy kích hoạt các **Skills** sau để đồng bộ 100% chất lượng thẩm mỹ với toàn hệ thống **Orbit | Vietnam**:
 
 ### Danh sách Skills khuyến nghị kích hoạt:
+
 1. **`/web-ui-master`** & **`/taste-skill`** (`design-taste-frontend`):
    - Giữ kỷ luật giao diện **App-Screen / Workbench** chuẩn Awwwards (không làm card rỗng, không lạm dụng kính mờ `backdrop-filter: blur`, không dùng lưới 4 cột thẻ giống hệt nhau gây rối mắt).
+
 2. **`/ui-ux-pro-max`** & **`/frontend-design`**:
    - Phân cấp thị giác rõ ràng, căn chỉnh nhịp chữ (`12px / 13px / 15px / 16px / 18px / 24px`), dùng `tabular-nums` cho mọi con số (thời lượng, số bài giảng, tiến độ).
+
 3. **`/animate-ui`**:
    - Chuyển động mượt theo đường cong `cubic-bezier(0.22, 1, 0.36, 1)`, không dùng `filter: blur()` trên các container lớn để đảm bảo tốc độ cuộn trang **120fps không khựng**.
+
 4. **`/vercel-react-best-practices`**:
    - Tối ưu `useMemo`, `useCallback`, `React.memo`, tách nhỏ component khi danh sách bài giảng lớn.
+
 5. **`/antislop`**:
    - Ngăn chặn văn phong AI sáo rỗng, giữ câu chữ học thuật Việt Nam tự nhiên, rõ ràng và chuẩn chương trình GDPT 2018.
 
 ### Bảng màu chuẩn Cosmic Nebula của Orbit:
+
 | Thành phần | Mã màu / CSS | Ghi chú |
 | :--- | :--- | :--- |
 | **Nền trang chính** | `#08060e` | Đêm tinh vân sâu thẳm |
@@ -152,3 +162,9 @@ Nếu bạn sử dụng AI Coding Agent (Antigravity, Cursor, Claude Code...) đ
 | **Nút hành động chính (Primary CTA)** | `#d61f79` (Hover `#e11d84`) | Viền `#e13689`, chữ trắng `#ffffff` |
 | **Điểm nhấn Hồng / Tím Orbit** | `#FF4FCB` / `#FFB8E6` / `#C4A6FF` | Dùng cho badge, icon, trạng thái active |
 | **Font chữ** | `Be Vietnam Pro` & `JetBrains Mono` | Hỗ trợ đầy đủ dấu tiếng Việt sắc nét |
+
+---
+
+## 📄 License
+
+Project for personal/team use.
