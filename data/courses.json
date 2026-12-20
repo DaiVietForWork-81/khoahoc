@@ -1,7 +1,27 @@
 {
   "version": "1.0.0-scaffold",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-20",
   "repoUrl": "https://github.com/DaiVietForWork-81/khoahoc",
+  "paths": [
+    {
+      "id": "thpt-a00",
+      "title": "Ôn thi A00 · Toán – Lí – Hóa",
+      "courseIds": [
+        "course-toan-12-2025",
+        "course-ly-12-2025",
+        "course-hoa-12-iupac"
+      ]
+    },
+    {
+      "id": "thpt-d01",
+      "title": "Ôn thi D01 · Toán – Văn – Anh",
+      "courseIds": [
+        "course-toan-12-2025",
+        "course-van-12-doc-hieu",
+        "course-anh-12-chuyen"
+      ]
+    }
+  ],
   "subjects": [
     {
       "id": "TOAN",
