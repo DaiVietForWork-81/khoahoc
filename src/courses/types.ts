@@ -28,6 +28,14 @@ export interface CourseSubjectMeta {
   totalCourses: number;
 }
 
+export interface QuizQuestion {
+  id: string;
+  question: string;
+  options: { key: string; text: string }[];
+  answer: string; // key đúng, ví dụ 'A'
+  explanation?: string;
+}
+
 export interface CourseLesson {
   id: string;
   index: number;
@@ -37,6 +45,11 @@ export interface CourseLesson {
   videoUrl?: string;
   documentUrl?: string;
   isFreePreview?: boolean;
+  /** Nội dung quiz cho lesson type 'quiz' (đồng bộ từ courses.json trên repo khoahoc) */
+  quiz?: {
+    passScorePercent: number;
+    questions: QuizQuestion[];
+  };
 }
 
 export interface CourseChapter {
@@ -62,10 +75,17 @@ export interface CourseItem {
   updatedAt: string;
 }
 
+export interface LearningPath {
+  id: string;
+  title: string;
+  courseIds: string[];
+}
+
 export interface CoursesCatalogPayload {
   version: string;
   updatedAt: string;
   repoUrl: string;
   subjects: CourseSubjectMeta[];
   courses: CourseItem[];
+  paths?: LearningPath[];
 }

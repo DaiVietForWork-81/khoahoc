@@ -109,7 +109,12 @@
       "lessonsCount": 24,
       "status": "draft",
       "summary": "Khung khóa học mẫu môn Toán 12: Khảo sát hàm số, Nguyên hàm - Tích phân ứng dụng thực tế, Hình Oxyz và Xác suất có điều kiện.",
-      "tags": ["Toán 12", "Chuẩn 2025", "Đúng/Sai", "Trả lời ngắn"],
+      "tags": [
+        "Toán 12",
+        "Chuẩn 2025",
+        "Đúng/Sai",
+        "Trả lời ngắn"
+      ],
       "updatedAt": "2026-11-01",
       "chapters": [
         {
@@ -136,7 +141,108 @@
               "index": 3,
               "title": "Bài 3: Luyện tập cụm câu hỏi Đúng/Sai & Trả lời ngắn Chương 1",
               "durationMinutes": 30,
-              "type": "quiz"
+              "type": "quiz",
+              "quiz": {
+                "passScorePercent": 75,
+                "questions": [
+                  {
+                    "id": "t1",
+                    "question": "Đạo hàm của hàm số f(x) = x³ − 3x + 2 là:",
+                    "options": [
+                      {
+                        "key": "A",
+                        "text": "3x² − 3"
+                      },
+                      {
+                        "key": "B",
+                        "text": "3x² + 2"
+                      },
+                      {
+                        "key": "C",
+                        "text": "x² − 3"
+                      },
+                      {
+                        "key": "D",
+                        "text": "3x − 3"
+                      }
+                    ],
+                    "answer": "A",
+                    "explanation": "Áp dụng (xⁿ)′ = n·xⁿ⁻¹ và đạo hàm hằng số bằng 0."
+                  },
+                  {
+                    "id": "t2",
+                    "question": "Hàm số y = −x³ + 3x đạt cực đại tại điểm nào?",
+                    "options": [
+                      {
+                        "key": "A",
+                        "text": "x = −1"
+                      },
+                      {
+                        "key": "B",
+                        "text": "x = 0"
+                      },
+                      {
+                        "key": "C",
+                        "text": "x = 1"
+                      },
+                      {
+                        "key": "D",
+                        "text": "x = 3"
+                      }
+                    ],
+                    "answer": "C",
+                    "explanation": "y′ = −3x² + 3 = 0 ⇔ x = ±1; vì y″(1) = −6 < 0 nên x = 1 là cực đại."
+                  },
+                  {
+                    "id": "t3",
+                    "question": "Đường tiệm cận đứng của đồ thị y = (2x + 1)/(x − 3) là:",
+                    "options": [
+                      {
+                        "key": "A",
+                        "text": "y = 2"
+                      },
+                      {
+                        "key": "B",
+                        "text": "x = 3"
+                      },
+                      {
+                        "key": "C",
+                        "text": "x = −1/2"
+                      },
+                      {
+                        "key": "D",
+                        "text": "x = −3"
+                      }
+                    ],
+                    "answer": "B",
+                    "explanation": "Mẫu số bằng 0 khi x = 3 và tử số khác 0 tại x = 3."
+                  },
+                  {
+                    "id": "t4",
+                    "question": "Giá trị của tích phân ∫₀¹ 2x dx bằng:",
+                    "options": [
+                      {
+                        "key": "A",
+                        "text": "0"
+                      },
+                      {
+                        "key": "B",
+                        "text": "1/2"
+                      },
+                      {
+                        "key": "C",
+                        "text": "2"
+                      },
+                      {
+                        "key": "D",
+                        "text": "1"
+                      }
+                    ],
+                    "answer": "D",
+                    "explanation": "Nguyên hàm của 2x là x², nên [x²]₀¹ = 1² − 0² = 1."
+                  }
+                ]
+              }
             }
           ]
         },
@@ -167,7 +273,11 @@
       "lessonsCount": 16,
       "status": "draft",
       "summary": "Khung khóa học mẫu môn Ngữ Văn: Phương pháp giải nhanh 5 câu Đọc hiểu theo thể loại và kỹ thuật viết đoạn văn 200 chữ / bài văn 600 chữ.",
-      "tags": ["Ngữ văn 12", "Ngữ liệu mới", "Nghị luận văn học"],
+      "tags": [
+        "Ngữ văn 12",
+        "Ngữ liệu mới",
+        "Nghị luận văn học"
+      ],
       "updatedAt": "2026-11-01",
       "chapters": [
         {
@@ -205,7 +315,12 @@
       "lessonsCount": 20,
       "status": "draft",
       "summary": "Khung khóa học mẫu môn Tiếng Anh: Đọc điền khuyết thông báo/tờ rơi, sắp xếp hội thoại, đọc hiểu học thuật 8–10 câu và Word Formation.",
-      "tags": ["Tiếng Anh 12", "Chuyên Anh", "Word Form", "Reading"],
+      "tags": [
+        "Tiếng Anh 12",
+        "Chuyên Anh",
+        "Word Form",
+        "Reading"
+      ],
       "updatedAt": "2026-11-01",
       "chapters": [
         {
@@ -243,7 +358,11 @@
       "lessonsCount": 18,
       "status": "draft",
       "summary": "Khung khóa học mẫu môn Vật Lí 12 theo chương trình mới: Nhiệt học, Phương trình trạng thái khí lí tưởng và cảm ứng điện từ.",
-      "tags": ["Vật lí 12", "Vật lí nhiệt", "Khí lí tưởng"],
+      "tags": [
+        "Vật lí 12",
+        "Vật lí nhiệt",
+        "Khí lí tưởng"
+      ],
       "updatedAt": "2026-11-01",
       "chapters": [
         {
@@ -257,6 +376,115 @@
               "durationMinutes": 45,
               "type": "video",
               "isFreePreview": true
+            },
+            {
+              "id": "ls-ly-2",
+              "index": 2,
+              "title": "Quiz nhanh: Vật lí nhiệt, Khí & Hạt nhân",
+              "durationMinutes": 10,
+              "type": "quiz",
+              "isFreePreview": true,
+              "quiz": {
+                "passScorePercent": 75,
+                "questions": [
+                  {
+                    "id": "l1",
+                    "question": "Biểu thức định luật I nhiệt động lực học (vật nhận công A, nhận nhiệt lượng Q) là:",
+                    "options": [
+                      {
+                        "key": "A",
+                        "text": "ΔU = A + Q"
+                      },
+                      {
+                        "key": "B",
+                        "text": "ΔU = A − Q"
+                      },
+                      {
+                        "key": "C",
+                        "text": "ΔU = Q − A"
+                      },
+                      {
+                        "key": "D",
+                        "text": "ΔU = A · Q"
+                      }
+                    ],
+                    "answer": "A",
+                    "explanation": "Độ biến thiên nội năng bằng tổng công và nhiệt lượng vật nhận được."
+                  },
+                  {
+                    "id": "l2",
+                    "question": "Trong quá trình đẳng nhiệt của một lượng khí lí tưởng xác định, đại lượng không đổi là:",
+                    "options": [
+                      {
+                        "key": "A",
+                        "text": "p / T"
+                      },
+                      {
+                        "key": "B",
+                        "text": "p · V"
+                      },
+                      {
+                        "key": "C",
+                        "text": "V / T"
+                      },
+                      {
+                        "key": "D",
+                        "text": "p · T"
+                      }
+                    ],
+                    "answer": "B",
+                    "explanation": "Theo định luật Boyle, khi nhiệt độ không đổi thì tích p·V là hằng số."
+                  },
+                  {
+                    "id": "l3",
+                    "question": "Đơn vị đo cảm ứng từ B trong hệ SI là:",
+                    "options": [
+                      {
+                        "key": "A",
+                        "text": "Weber (Wb)"
+                      },
+                      {
+                        "key": "B",
+                        "text": "Ampere (A)"
+                      },
+                      {
+                        "key": "C",
+                        "text": "Tesla (T)"
+                      },
+                      {
+                        "key": "D",
+                        "text": "Volt (V)"
+                      }
+                    ],
+                    "answer": "C",
+                    "explanation": "Cảm ứng từ có đơn vị Tesla (T); Weber là đơn vị từ thông."
+                  },
+                  {
+                    "id": "l4",
+                    "question": "Hạt nhân ¹⁴₆C có bao nhiêu neutron?",
+                    "options": [
+                      {
+                        "key": "A",
+                        "text": "6"
+                      },
+                      {
+                        "key": "B",
+                        "text": "14"
+                      },
+                      {
+                        "key": "C",
+                        "text": "20"
+                      },
+                      {
+                        "key": "D",
+                        "text": "8"
+                      }
+                    ],
+                    "answer": "D",
+                    "explanation": "Số neutron N = A − Z = 14 − 6 = 8."
+                  }
+                ]
+              }
             }
           ]
         }
@@ -274,7 +502,11 @@
       "lessonsCount": 18,
       "status": "draft",
       "summary": "Khung khóa học mẫu môn Hóa Học 12: Chuẩn hóa danh pháp tiếng Anh IUPAC, bài toán thực nghiệm xà phòng hóa, pin điện và phức chất.",
-      "tags": ["Hóa học 12", "IUPAC", "Hữu cơ & Phức chất"],
+      "tags": [
+        "Hóa học 12",
+        "IUPAC",
+        "Hữu cơ & Phức chất"
+      ],
       "updatedAt": "2026-11-01",
       "chapters": [
         {
@@ -288,6 +520,115 @@
               "durationMinutes": 45,
               "type": "video",
               "isFreePreview": true
+            },
+            {
+              "id": "ls-hoa-2",
+              "index": 2,
+              "title": "Quiz nhanh: Ester, Carbohydrate & Amine",
+              "durationMinutes": 10,
+              "type": "quiz",
+              "isFreePreview": true,
+              "quiz": {
+                "passScorePercent": 75,
+                "questions": [
+                  {
+                    "id": "h1",
+                    "question": "Công thức cấu tạo thu gọn của ethyl acetate là:",
+                    "options": [
+                      {
+                        "key": "A",
+                        "text": "HCOOC₂H₅"
+                      },
+                      {
+                        "key": "B",
+                        "text": "CH₃COOC₂H₅"
+                      },
+                      {
+                        "key": "C",
+                        "text": "CH₃COOCH₃"
+                      },
+                      {
+                        "key": "D",
+                        "text": "C₂H₅COOCH₃"
+                      }
+                    ],
+                    "answer": "B",
+                    "explanation": "Ethyl (C₂H₅−) kết hợp gốc acetate (CH₃COO−) tạo CH₃COOC₂H₅."
+                  },
+                  {
+                    "id": "h2",
+                    "question": "Chất nào sau đây thuộc loại monosaccharide?",
+                    "options": [
+                      {
+                        "key": "A",
+                        "text": "Glucose"
+                      },
+                      {
+                        "key": "B",
+                        "text": "Saccharose"
+                      },
+                      {
+                        "key": "C",
+                        "text": "Tinh bột"
+                      },
+                      {
+                        "key": "D",
+                        "text": "Cellulose"
+                      }
+                    ],
+                    "answer": "A",
+                    "explanation": "Glucose (C₆H₁₂O₆) là monosaccharide; saccharose là disaccharide."
+                  },
+                  {
+                    "id": "h3",
+                    "question": "Dung dịch nào sau đây làm quỳ tím chuyển sang màu xanh?",
+                    "options": [
+                      {
+                        "key": "A",
+                        "text": "Acetic acid"
+                      },
+                      {
+                        "key": "B",
+                        "text": "Ethanol"
+                      },
+                      {
+                        "key": "C",
+                        "text": "Methylamine"
+                      },
+                      {
+                        "key": "D",
+                        "text": "Glucose"
+                      }
+                    ],
+                    "answer": "C",
+                    "explanation": "Methylamine (CH₃NH₂) có tính base yếu nên làm quỳ tím hóa xanh."
+                  },
+                  {
+                    "id": "h4",
+                    "question": "Tên gọi thay thế theo IUPAC của ester HCOOCH₃ là:",
+                    "options": [
+                      {
+                        "key": "A",
+                        "text": "Ethyl methanoate"
+                      },
+                      {
+                        "key": "B",
+                        "text": "Methyl ethanoate"
+                      },
+                      {
+                        "key": "C",
+                        "text": "Methyl acetate"
+                      },
+                      {
+                        "key": "D",
+                        "text": "Methyl methanoate"
+                      }
+                    ],
+                    "answer": "D",
+                    "explanation": "Gốc ancol CH₃− (methyl) + gốc acid HCOO− (methanoate)."
+                  }
+                ]
+              }
             }
           ]
         }
@@ -305,7 +646,12 @@
       "lessonsCount": 25,
       "status": "draft",
       "summary": "Khung khóa học mẫu môn Tin Học: Độ phức tạp thuật toán, Quy hoạch động trạng thái, Segment Tree, Dijkstra và ôn thi Chuyên Tin / HSG Tỉnh.",
-      "tags": ["Chuyên Tin", "C++", "Quy hoạch động", "Đồ thị"],
+      "tags": [
+        "Chuyên Tin",
+        "C++",
+        "Quy hoạch động",
+        "Đồ thị"
+      ],
       "updatedAt": "2026-11-01",
       "chapters": [
         {
@@ -336,7 +682,11 @@
       "lessonsCount": 20,
       "status": "coming_soon",
       "summary": "Khung khóa học mẫu ôn thi vào 10 công lập và chuyên: Rút gọn căn thức, bài toán thực tế, định lí Viète và tứ giác nội tiếp.",
-      "tags": ["Toán 9", "Ôn thi vào 10", "Hình học đường tròn"],
+      "tags": [
+        "Toán 9",
+        "Ôn thi vào 10",
+        "Hình học đường tròn"
+      ],
       "updatedAt": "2026-11-01",
       "chapters": [
         {
@@ -366,7 +716,11 @@
       "lessonsCount": 16,
       "status": "coming_soon",
       "summary": "Khung khóa học mẫu môn Sinh học 12: Tái bản DNA, phiên mã - dịch mã, điều hòa biểu hiện gene Operon Lac và bài toán di truyền quần thể.",
-      "tags": ["Sinh học 12", "Di truyền phân tử", "Operon Lac"],
+      "tags": [
+        "Sinh học 12",
+        "Di truyền phân tử",
+        "Operon Lac"
+      ],
       "updatedAt": "2026-11-01",
       "chapters": []
     },
@@ -382,7 +736,11 @@
       "lessonsCount": 15,
       "status": "coming_soon",
       "summary": "Khung khóa học mẫu tổ hợp KHXH: Thế giới trong và sau Chiến tranh lạnh, ASEAN, Lịch sử đối ngoại Việt Nam và Địa lí các vùng kinh tế.",
-      "tags": ["Lịch sử 12", "Địa lí 12", "Tổ hợp KHXH"],
+      "tags": [
+        "Lịch sử 12",
+        "Địa lí 12",
+        "Tổ hợp KHXH"
+      ],
       "updatedAt": "2026-11-01",
       "chapters": []
     }
