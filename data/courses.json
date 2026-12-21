@@ -298,6 +298,66 @@
               "title": "Bài 2: Cấu trúc đoạn văn Nghị luận xã hội 200 chữ đạt điểm tối đa",
               "durationMinutes": 35,
               "type": "document"
+            },
+            {
+              "id": "ls-van-3",
+              "index": 3,
+              "title": "Bài 3: Luyện tập Đọc hiểu ngữ liệu mới & Kỹ thuật viết NLXH 200 chữ",
+              "durationMinutes": 25,
+              "type": "quiz",
+              "quiz": {
+                "passScorePercent": 75,
+                "questions": [
+                  {
+                    "id": "v1",
+                    "question": "Biện pháp tu từ nào nổi bật trong câu thơ: \"Mặt trời của bắp thì nằm trên đồi / Mặt trời của mẹ, em nằm trên lưng\"?",
+                    "options": [
+                      { "key": "A", "text": "So sánh" },
+                      { "key": "B", "text": "Ẩn dụ" },
+                      { "key": "C", "text": "Hoán dụ" },
+                      { "key": "D", "text": "Nói quá" }
+                    ],
+                    "answer": "B",
+                    "explanation": "\"Mặt trời của mẹ\" là ẩn dụ chỉ đứa con — nguồn sáng, niềm tin và hi vọng của người mẹ."
+                  },
+                  {
+                    "id": "v2",
+                    "question": "Người kể chuyện xưng \"tôi\" và chỉ biết những gì mình trực tiếp chứng kiến thuộc kiểu điểm nhìn/ngôi kể nào?",
+                    "options": [
+                      { "key": "A", "text": "Ngôi thứ nhất, điểm nhìn hạn tri" },
+                      { "key": "B", "text": "Ngôi thứ nhất, điểm nhìn toàn tri" },
+                      { "key": "C", "text": "Ngôi thứ ba, điểm nhìn toàn tri" },
+                      { "key": "D", "text": "Ngôi thứ hai, điểm nhìn bên ngoài" }
+                    ],
+                    "answer": "A",
+                    "explanation": "Xưng \"tôi\" là ngôi thứ nhất; chỉ kể trong giới hạn nhận thức của nhân vật là điểm nhìn hạn tri."
+                  },
+                  {
+                    "id": "v3",
+                    "question": "Trong đoạn văn nghị luận xã hội 200 chữ, phần nào giúp làm rõ vấn đề và thuyết phục người đọc bằng thực tế?",
+                    "options": [
+                      { "key": "A", "text": "Câu mở đoạn" },
+                      { "key": "B", "text": "Giải thích từ khóa" },
+                      { "key": "C", "text": "Dẫn chứng cụ thể và phân tích" },
+                      { "key": "D", "text": "Câu kết đoạn" }
+                    ],
+                    "answer": "C",
+                    "explanation": "Dẫn chứng tiêu biểu gắn với lí lẽ phân tích tạo sức thuyết phục cao nhất cho lập luận."
+                  },
+                  {
+                    "id": "v4",
+                    "question": "Thao tác lập luận dùng để bác bỏ một quan điểm lệch lạc, thiếu căn cứ là:",
+                    "options": [
+                      { "key": "A", "text": "Phân tích" },
+                      { "key": "B", "text": "Bình luận" },
+                      { "key": "C", "text": "Bác bỏ" },
+                      { "key": "D", "text": "So sánh" }
+                    ],
+                    "answer": "C",
+                    "explanation": "Bác bỏ là thao tác dùng lí lẽ và bằng chứng để chỉ ra chỗ sai, từ đó khẳng định quan điểm đúng."
+                  }
+                ]
+              }
             }
           ]
         }
@@ -341,6 +401,66 @@
               "title": "Bài 2: 200 cụm Collocations & Phrasal Verbs trọng tâm Lớp 12",
               "durationMinutes": 45,
               "type": "document"
+            },
+            {
+              "id": "ls-anh-3",
+              "index": 3,
+              "title": "Bài 3: Practice Quiz — Collocations, Phrasal Verbs & Word Form",
+              "durationMinutes": 25,
+              "type": "quiz",
+              "quiz": {
+                "passScorePercent": 75,
+                "questions": [
+                  {
+                    "id": "a1",
+                    "question": "Choose the best collocation: Regular exercise can ____ a significant difference to your mental health.",
+                    "options": [
+                      { "key": "A", "text": "do" },
+                      { "key": "B", "text": "make" },
+                      { "key": "C", "text": "take" },
+                      { "key": "D", "text": "give" }
+                    ],
+                    "answer": "B",
+                    "explanation": "The fixed collocation is \"make a difference (to sth/sb)\"."
+                  },
+                  {
+                    "id": "a2",
+                    "question": "The committee decided to ____ the outdoor event until next Sunday because of the heavy storm.",
+                    "options": [
+                      { "key": "A", "text": "put off" },
+                      { "key": "B", "text": "turn up" },
+                      { "key": "C", "text": "give in" },
+                      { "key": "D", "text": "carry out" }
+                    ],
+                    "answer": "A",
+                    "explanation": "\"put off\" means to postpone something to a later time."
+                  },
+                  {
+                    "id": "a3",
+                    "question": "Word form: The new solar system is both affordable and environmentally ____.",
+                    "options": [
+                      { "key": "A", "text": "sustain" },
+                      { "key": "B", "text": "sustainability" },
+                      { "key": "C", "text": "sustainable" },
+                      { "key": "D", "text": "sustainably" }
+                    ],
+                    "answer": "C",
+                    "explanation": "After linking verb \"is\" and parallel with adjective \"affordable\", an adjective (\"sustainable\") is required."
+                  },
+                  {
+                    "id": "a4",
+                    "question": "____ his tight schedule, Minh still sets aside thirty minutes every evening for vocabulary review.",
+                    "options": [
+                      { "key": "A", "text": "Although" },
+                      { "key": "B", "text": "Despite" },
+                      { "key": "C", "text": "Because" },
+                      { "key": "D", "text": "However" }
+                    ],
+                    "answer": "B",
+                    "explanation": "\"Despite\" is followed by a noun phrase (\"his tight schedule\"), whereas \"Although\" requires a clause."
+                  }
+                ]
+              }
             }
           ]
         }
