@@ -42,10 +42,19 @@ export function isSafeHttpUrl(raw?: string): boolean {
   if (!raw) return false;
   try {
     const u = new URL(raw);
-    return u.protocol === 'https:' || u.protocol === 'http:';
+    return u.protocol === 'https:';
   } catch {
     return false;
   }
+}
+
+function dedupeById<T extends { id: string }>(arr: T[]): T[] {
+  const seen = new Set<string>();
+  return arr.filter((x) => {
+    if (seen.has(x.id)) return false;
+    seen.add(x.id);
+    return true;
+  });
 }
 
 export function isValidQuizLesson(lesson: CourseLesson): boolean {
@@ -158,7 +167,10 @@ function sanitizeCatalogPayload(data: unknown): CoursesCatalogPayload | null {
     updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : '',
     repoUrl: typeof raw.repoUrl === 'string' ? raw.repoUrl : KHOAHOC_REPO_URL,
     subjects,
-    courses,
+    courses: dedupeById(courses).map((c) => ({
+      ...c,
+      chapters: c.chapters.map((ch) => ({ ...ch, lessons: dedupeById(ch.lessons) })),
+    })),
     ...(paths ? { paths } : {}),
   };
 }
@@ -1469,7 +1481,10 @@ function salvageCatalogFallback(data: unknown): CoursesCatalogPayload | null {
     updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : DEFAULT_COURSES_CATALOG.updatedAt,
     repoUrl: typeof raw.repoUrl === 'string' ? raw.repoUrl : KHOAHOC_REPO_URL,
     subjects: DEFAULT_COURSES_CATALOG.subjects,
-    courses,
+    courses: dedupeById(courses).map((c) => ({
+      ...c,
+      chapters: c.chapters.map((ch) => ({ ...ch, lessons: dedupeById(ch.lessons) })),
+    })),
   };
 }
 
