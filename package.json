@@ -8,7 +8,8 @@
     "dev": "vite --port 5174",
     "build": "tsc -b && vite build",
     "preview": "vite preview --port 4174",
-    "typecheck": "tsc -b --noEmit"
+    "typecheck": "tsc -b --noEmit",
+    "test:content": "node scripts/check-courses.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.475.0",

@@ -20,6 +20,10 @@ npm run build    # typecheck + build
 
 ## Thêm khóa học
 
+Khóa sẵn sàng: **Toán 12 · Đạo hàm, cực trị và tối ưu hóa** — 3 bài tự học có ví dụ và bài luyện, 1 bài kiểm tra 8 câu có giải thích, tổng 90 phút. Đạt từ 6/8 câu (75%). Bản độc lập lưu tiến độ trong trình duyệt; Web Orbit lưu tiến độ và câu sai SRS theo tài khoản Discord.
+
+Chạy `npm run test:content` để kiểm tra đáp án, thời lượng, lộ trình và dữ liệu dự phòng. Bài `document` có thể dùng `content` dạng văn bản thuần, không chứa HTML.
+
 Sửa `data/courses.json` rồi `git push origin main`. Web chính sẽ tự động tải bản mới.
 
 ### Cấu trúc 1 khóa học

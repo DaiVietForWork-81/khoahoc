@@ -298,6 +298,19 @@ export const CoursePlayer: React.FC<CoursePlayerProps> = ({ course, pathId = '',
         </div>
       );
     }
+    if (current.type === 'document' && typeof current.content === 'string' && current.content.trim()) {
+      return (
+        <div className="space-y-5">
+          <article className="min-w-0 [overflow-wrap:anywhere] space-y-4 rounded-xl border border-[#32244d] bg-[#14101F] p-4 sm:p-6 text-base leading-7 text-[#E2DAEF]">
+            {current.content.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+          </article>
+          <button type="button" disabled={isDone || isSaving} onClick={() => void completeLesson(current.id)}
+            className="w-full min-h-[44px] rounded-xl bg-emerald-700 text-white font-bold disabled:opacity-70">
+            {isDone ? '✓ Đã hoàn thành bài học' : isSaving ? 'Đang lưu...' : '✓ Đã học xong — Hoàn thành bài học'}
+          </button>
+        </div>
+      );
+    }
     if (current.type === 'document' && isSafeHttpUrl(current.documentUrl)) {
       return (
         <div className="space-y-3">
