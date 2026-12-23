@@ -402,7 +402,7 @@ export const CoursesHub: React.FC<CoursesHubProps> = ({ onOpenExamVaultForSubjec
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-mono text-white/55 tabular-nums">
                   <span className="flex items-center gap-1.5">
                     <BookOpen className="w-3.5 h-3.5 text-[#FF4FCB]" />
-                    <span>{course.lessonsCount} bài giảng</span>
+                    <span>{course.chapters.reduce((count, chapter) => count + chapter.lessons.length, 0)} bài giảng</span>
                   </span>
                   <span className="flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-[#38BDF8]" />

@@ -6,7 +6,7 @@ Phân hệ khóa học độc lập. Giao diện chính đọc dữ liệu từ 
 |-----|---------|
 | Repo | `https://github.com/DaiVietForWork-81/khoahoc` |
 | Sync | Web chính tự động đọc `data/courses.json` từ nhánh `main` |
-| Lệnh | `npm run sync:khoahoc` |
+| Lệnh đồng bộ mã nguồn | Chạy `npm run sync:khoahoc` trong repo Web |
 
 ## Chạy local
 
@@ -30,11 +30,35 @@ Sửa `data/courses.json` rồi `git push origin main`. Web chính sẽ tự đ�
 
 ```json
 {
-  "id": "course-toan-12-2025",
+  "id": "course-toan-12-example",
+  "slug": "toan-12-example",
+  "title": "Toán 12 · Bài học mẫu",
   "subjectId": "TOAN",
   "grade": "12",
+  "level": "Cơ bản",
+  "instructor": "Ban chuyên môn Orbit",
+  "durationHours": 1,
+  "lessonsCount": 1,
   "status": "ready",
-  "chapters": [{ "title": "...", "lessons": [{ "id": "...", "title": "...", "type": "video", "durationMinutes": 45 }] }]
+  "summary": "Một bài học mẫu.",
+  "tags": ["Toán 12"],
+  "updatedAt": "2026-12-22",
+  "chapters": [
+    {
+      "id": "chapter-example",
+      "title": "Chương 1",
+      "lessons": [
+        {
+          "id": "lesson-example",
+          "index": 1,
+          "title": "Bài 1",
+          "type": "document",
+          "durationMinutes": 60,
+          "content": "Nội dung bài học mẫu."
+        }
+      ]
+    }
+  ]
 }
 ```
 

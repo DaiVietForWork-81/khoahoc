@@ -79,6 +79,18 @@ function sanitizeCatalogPayload(data: unknown): CoursesCatalogPayload | null {
   if (!data || typeof data !== 'object') return null;
   const raw = data as Partial<CoursesCatalogPayload>;
   if (!Array.isArray(raw.courses) || !Array.isArray(raw.subjects)) return null;
+  const subjects = raw.subjects.filter(
+    (s) =>
+      s && typeof s === 'object' &&
+      ['TOAN', 'VAN', 'ANH', 'LY', 'HOA', 'SINH', 'TIN', 'SU_DIA'].includes(s.id) &&
+      typeof s.name === 'string' &&
+      typeof s.shortName === 'string' &&
+      typeof s.accentColor === 'string' &&
+      typeof s.description === 'string' &&
+      typeof s.gradeRange === 'string' &&
+      typeof s.totalCourses === 'number' && Number.isFinite(s.totalCourses),
+  );
+  if (subjects.length === 0) return null;
   const paths = Array.isArray(raw.paths)
     ? raw.paths.filter(
         (p) =>
@@ -90,17 +102,43 @@ function sanitizeCatalogPayload(data: unknown): CoursesCatalogPayload | null {
       )
     : undefined;
   const courses = raw.courses
-    .filter((c): c is CourseItem => Boolean(c) && typeof c === 'object' && typeof c.id === 'string')
+    .filter(
+      (c): c is CourseItem =>
+        Boolean(c) && typeof c === 'object' &&
+        typeof c.id === 'string' &&
+        typeof c.slug === 'string' &&
+        typeof c.title === 'string' &&
+        subjects.some((s) => s.id === c.subjectId) &&
+        ['12', '11', '10', 'THCS', 'CHUYEN'].includes(c.grade) &&
+        ['Cơ bản', 'Vận dụng', 'Vận dụng cao & HSG'].includes(c.level) &&
+        typeof c.instructor === 'string' &&
+        typeof c.durationHours === 'number' && Number.isFinite(c.durationHours) &&
+        typeof c.lessonsCount === 'number' && Number.isFinite(c.lessonsCount) &&
+        ['ready', 'draft', 'coming_soon'].includes(c.status) &&
+        typeof c.summary === 'string' &&
+        typeof c.updatedAt === 'string',
+    )
     .map((c) => ({
       ...c,
+      tags: Array.isArray(c.tags) ? c.tags.filter((tag): tag is string => typeof tag === 'string') : [],
       chapters: Array.isArray(c.chapters)
         ? c.chapters
-            .filter((ch) => Boolean(ch) && typeof ch === 'object' && typeof ch.id === 'string')
+            .filter((ch) => Boolean(ch) && typeof ch === 'object' && typeof ch.id === 'string' && typeof ch.title === 'string')
             .map((ch) => ({
               ...ch,
               lessons: Array.isArray(ch.lessons)
                 ? ch.lessons
-                    .filter((ls) => Boolean(ls) && typeof ls === 'object' && typeof ls.id === 'string')
+                    .filter((ls) =>
+                      Boolean(ls) && typeof ls === 'object' &&
+                      typeof ls.id === 'string' &&
+                      typeof ls.index === 'number' && Number.isFinite(ls.index) &&
+                      typeof ls.title === 'string' &&
+                      typeof ls.durationMinutes === 'number' && Number.isFinite(ls.durationMinutes) &&
+                      ['video', 'document', 'quiz'].includes(ls.type) &&
+                      (ls.videoUrl === undefined || typeof ls.videoUrl === 'string') &&
+                      (ls.documentUrl === undefined || typeof ls.documentUrl === 'string') &&
+                      (ls.content === undefined || typeof ls.content === 'string'),
+                    )
                     .map((ls) =>
                       ls.type === 'quiz' && !isValidQuizLesson(ls) ? { ...ls, quiz: undefined } : ls,
                     )
@@ -112,7 +150,7 @@ function sanitizeCatalogPayload(data: unknown): CoursesCatalogPayload | null {
     version: typeof raw.version === 'string' ? raw.version : '1.0.0',
     updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : '',
     repoUrl: typeof raw.repoUrl === 'string' ? raw.repoUrl : KHOAHOC_REPO_URL,
-    subjects: raw.subjects,
+    subjects,
     courses,
     ...(paths ? { paths } : {}),
   };

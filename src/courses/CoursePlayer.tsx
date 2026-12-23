@@ -2,8 +2,7 @@
  * src/courses/CoursePlayer.tsx
  * Trang học bài (Lesson Player) cho Phân hệ Khóa Học Orbit.
  * - Render lesson video (YouTube safe embed) / document / quiz (chấm tự động client-side).
- * - Đánh dấu hoàn thành bài học → POST /api/courses/progress (kiểm tra lỗi, merge không ghi đè).
- * - Tự động enroll khóa học khi vào học (POST /api/courses/enroll).
+ * - Lưu tiến độ hoàn thành bài học trong localStorage của trình duyệt.
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -194,6 +193,7 @@ export const CoursePlayer: React.FC<CoursePlayerProps> = ({ course, pathId = '',
                   <button
                     key={opt.key}
                     type="button"
+                    aria-pressed={selected}
                     disabled={quizSubmitted}
                     onClick={() => setQuizAnswers((prev) => ({ ...prev, [q.id]: opt.key }))}
                     className={`w-full min-h-[44px] text-left px-3 py-2.5 rounded-lg border text-sm flex items-start gap-2.5 transition-colors duration-200 ease-out ${
