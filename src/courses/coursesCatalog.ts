@@ -79,10 +79,11 @@ function sanitizeCatalogPayload(data: unknown): CoursesCatalogPayload | null {
   if (!data || typeof data !== 'object') return null;
   const raw = data as Partial<CoursesCatalogPayload>;
   if (!Array.isArray(raw.courses) || !Array.isArray(raw.subjects)) return null;
-  const subjects = raw.subjects.filter(
+  const validSubjectIds = ['TOAN', 'VAN', 'ANH', 'LY', 'HOA', 'SINH', 'TIN', 'SU_DIA'];
+  const declaredSubjects = raw.subjects.filter(
     (s) =>
       s && typeof s === 'object' &&
-      ['TOAN', 'VAN', 'ANH', 'LY', 'HOA', 'SINH', 'TIN', 'SU_DIA'].includes(s.id) &&
+      validSubjectIds.includes(s.id) &&
       typeof s.name === 'string' &&
       typeof s.shortName === 'string' &&
       typeof s.accentColor === 'string' &&
@@ -90,7 +91,13 @@ function sanitizeCatalogPayload(data: unknown): CoursesCatalogPayload | null {
       typeof s.gradeRange === 'string' &&
       typeof s.totalCourses === 'number' && Number.isFinite(s.totalCourses),
   );
-  if (subjects.length === 0) return null;
+  if (declaredSubjects.length === 0) return null;
+  const subjects = [...declaredSubjects];
+  for (const fallbackSub of DEFAULT_COURSES_CATALOG.subjects) {
+    if (!subjects.some((s) => s.id === fallbackSub.id)) {
+      subjects.push(fallbackSub);
+    }
+  }
   const paths = Array.isArray(raw.paths)
     ? raw.paths.filter(
         (p) =>
@@ -1410,6 +1417,62 @@ export function getInitialCoursesCatalog(): CoursesCatalogPayload {
  * Đồng bộ trực tiếp danh mục khóa học từ repo độc lập:
  *   https://github.com/DaiVietForWork-81/khoahoc (nhánh main -> data/courses.json)
  */
+function salvageCatalogFallback(data: unknown): CoursesCatalogPayload | null {
+  // Structurally distinct fallback when raw.subjects is absent/corrupt: validate courses standalone against defaults.
+  if (!data || typeof data !== 'object') return null;
+  const raw = data as Record<string, unknown>;
+  if (!Array.isArray(raw.courses)) return null;
+  const allowedIds = new Set(DEFAULT_COURSES_CATALOG.subjects.map((s) => s.id));
+  const courses: CourseItem[] = [];
+  for (const c of raw.courses) {
+    if (!c || typeof c !== 'object') continue;
+    const item = c as Record<string, unknown>;
+    if (
+      typeof item.id !== 'string' ||
+      typeof item.slug !== 'string' ||
+      typeof item.title !== 'string' ||
+      typeof item.subjectId !== 'string' || !allowedIds.has(item.subjectId as CourseItem['subjectId']) ||
+      !['12', '11', '10', 'THCS', 'CHUYEN'].includes(String(item.grade)) ||
+      !['Cơ bản', 'Vận dụng', 'Vận dụng cao & HSG'].includes(String(item.level)) ||
+      typeof item.instructor !== 'string' ||
+      typeof item.durationHours !== 'number' || !Number.isFinite(item.durationHours) ||
+      typeof item.lessonsCount !== 'number' || !Number.isFinite(item.lessonsCount) ||
+      !['ready', 'draft', 'coming_soon'].includes(String(item.status)) ||
+      typeof item.summary !== 'string' ||
+      typeof item.updatedAt !== 'string'
+    ) continue;
+    courses.push({
+      ...(item as unknown as CourseItem),
+      tags: Array.isArray(item.tags) ? item.tags.filter((t): t is string => typeof t === 'string') : [],
+      chapters: Array.isArray(item.chapters)
+        ? item.chapters
+            .filter((ch): ch is CourseItem['chapters'][number] => Boolean(ch) && typeof ch === 'object' && typeof (ch as { id?: unknown }).id === 'string' && typeof (ch as { title?: unknown }).title === 'string')
+            .map((ch) => ({
+              ...ch,
+              lessons: Array.isArray(ch.lessons)
+                ? ch.lessons.filter((ls) =>
+                    Boolean(ls) && typeof ls === 'object' &&
+                    typeof ls.id === 'string' &&
+                    typeof ls.index === 'number' && Number.isFinite(ls.index) &&
+                    typeof ls.title === 'string' &&
+                    typeof ls.durationMinutes === 'number' && Number.isFinite(ls.durationMinutes) &&
+                    ['video', 'document', 'quiz'].includes(ls.type),
+                  ).map((ls) => (ls.type === 'quiz' && !isValidQuizLesson(ls) ? { ...ls, quiz: undefined } : ls))
+                : [],
+            }))
+        : [],
+    });
+  }
+  if (courses.length === 0) return null;
+  return {
+    version: typeof raw.version === 'string' ? raw.version : '1.0.0-salvaged',
+    updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : DEFAULT_COURSES_CATALOG.updatedAt,
+    repoUrl: typeof raw.repoUrl === 'string' ? raw.repoUrl : KHOAHOC_REPO_URL,
+    subjects: DEFAULT_COURSES_CATALOG.subjects,
+    courses,
+  };
+}
+
 export async function fetchRemoteCoursesCatalog(): Promise<{
   catalog: CoursesCatalogPayload;
   syncedFromRemote: boolean;
@@ -1419,7 +1482,8 @@ export async function fetchRemoteCoursesCatalog(): Promise<{
       signal: AbortSignal.timeout(6000),
     });
     if (res.ok) {
-      const clean = sanitizeCatalogPayload(await res.json());
+      const payload = await res.json();
+      const clean = sanitizeCatalogPayload(payload) ?? salvageCatalogFallback(payload);
       if (clean) {
         const catalog = (Date.parse(clean.updatedAt) || 0) >= (Date.parse(DEFAULT_COURSES_CATALOG.updatedAt) || 0) ? clean : DEFAULT_COURSES_CATALOG;
         try {

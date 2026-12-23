@@ -227,7 +227,7 @@ export const CoursePlayer: React.FC<CoursePlayerProps> = ({ course, pathId = '',
               passed ? 'border-emerald-500/50 bg-emerald-500/10' : 'border-amber-500/50 bg-amber-500/10'
             }`}
           >
-            {passed ? <Trophy size={22} className="text-emerald-400" /> : <GraduationCap size={22} className="text-amber-400" />}
+            {passed ? <Trophy size={22} className="text-emerald-400" aria-hidden="true" /> : <GraduationCap size={22} className="text-amber-400" aria-hidden="true" />}
             <div className="flex-1">
               <p className="text-sm font-bold text-white">
                 {result.correct}/{result.total} đúng — {result.percent}%{' '}
@@ -368,7 +368,14 @@ export const CoursePlayer: React.FC<CoursePlayerProps> = ({ course, pathId = '',
           <div className="flex-1 min-w-0">
             <p id="course-player-title" className="text-sm font-bold text-white truncate">{course.title}</p>
             <div className="flex items-center gap-2 mt-1">
-              <div className="h-1.5 flex-1 rounded-full bg-[#1d1a29] overflow-hidden max-w-[220px]">
+              <div
+                role="progressbar"
+                aria-label="Tiến độ khóa học"
+                aria-valuenow={progressPercent}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                className="h-1.5 flex-1 rounded-full bg-[#1d1a29] overflow-hidden max-w-[220px]"
+              >
                 <div className="h-full rounded-full bg-[#9B5CFF] transition-[width] duration-500 ease-out" style={{ width: `${progressPercent}%` }} />
               </div>
               <span className="text-[11px] text-[#B6A9D4] font-mono">
@@ -397,6 +404,7 @@ export const CoursePlayer: React.FC<CoursePlayerProps> = ({ course, pathId = '',
                   <button
                     key={l.id}
                     type="button"
+                    aria-current={isActive ? 'step' : undefined}
                     onClick={() => selectLesson(l.id)}
                     className={`shrink-0 lg:w-full min-h-[44px] lg:min-h-0 flex items-center gap-2 px-3 py-2.5 rounded-lg text-left text-xs transition-colors border ${
                       isActive
