@@ -35,4 +35,29 @@ assert.equal(Math.max(...Array.from({length: 21}, (_, x) => x * (20 - x))), 100)
 assert.equal(Math.max(...Array.from({length: 31}, (_, x) => x * (60 - 2 * x))), 450);
 assert.equal(Math.max(...Array.from({length: 81}, (_, x) => -x * x + 80 * x - 700)), 900);
 for (const id of ['thpt-a00', 'thpt-d01']) assert.ok(data.paths.find((p) => p.id === id).courseIds.includes(course.id));
+// Full-catalog invariants across all courses, lessons, quizzes, paths & subject counts
+const allCourseIds = data.courses.map((c) => c.id);
+assert.equal(new Set(allCourseIds).size, allCourseIds.length, 'duplicate course id');
+const subjectIds = new Set(data.subjects.map((s) => s.id));
+for (const c of data.courses) {
+  assert.ok(subjectIds.has(c.subjectId), `unknown subjectId on ${c.id}`);
+  const cLessons = (c.chapters || []).flatMap((ch) => ch.lessons || []);
+  assert.equal(new Set(cLessons.map((l) => l.id)).size, cLessons.length, `duplicate lesson id in ${c.id}`);
+  for (const l of cLessons) {
+    if (l.type === 'document' && l.documentUrl) {
+      assert.ok(catalog.isSafeHttpUrl(l.documentUrl), `unsafe/non-https documentUrl in ${c.id}/${l.id}`);
+    }
+    if (l.type === 'quiz' && l.quiz) {
+      for (const q of l.quiz.questions) {
+        assert.ok(q.explanation && q.options.filter((o) => o.key === q.answer).length === 1, `bad quiz item ${q.id} in ${c.id}/${l.id}`);
+      }
+    }
+  }
+}
+for (const p of data.paths || []) {
+  for (const cid of p.courseIds) assert.ok(allCourseIds.includes(cid), `path ${p.id} references missing course ${cid}`);
+}
+for (const s of data.subjects) {
+  assert.equal(data.courses.filter((c) => c.subjectId === s.id).length, s.totalCourses, `totalCourses mismatch for ${s.id}`);
+}
 console.log('PASS: course content, answers, duration, paths, and fallback parity');
